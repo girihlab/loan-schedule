@@ -1,0 +1,13 @@
+{
+  "name": "loan-schedule",
+  "version": "0.1.0",
+  "description": "Loan calculator with a full repayment schedule: annuity, differential, extra payments. Uzbek interface.",
+  "main": "loan.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
