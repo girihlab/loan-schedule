@@ -21,6 +21,9 @@ test('principal always adds up and the balance ends at zero', () => {
     assert.equal(sum(s.rows, 'payment'), Math.round(s.totalPaid * 100));
   }
 });
+test('rounding never ends a loan early', () => {
+  for (const o of [{ principal: 39335.29, annualRate: 40.45, months: 284 }, { principal: 2704388.18, annualRate: 131.84, months: 185 }, { principal: 693, annualRate: 367.16, months: 543, type: 'differential' }]) assert.equal(schedule(o).rows.length, o.months);
+});
 test('extra payments shorten the loan', () => {
   const base = { principal: 100000, annualRate: 24, months: 36 };
   const a = schedule(base), b = schedule({ ...base, extra: 2000 });

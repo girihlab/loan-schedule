@@ -18,13 +18,18 @@
     if (type !== 'annuity' && type !== 'differential') throw new RangeError('type');
 
     const r = annualRate / 1200;
-    const fixedPayment = r === 0 ? balance / months : (balance * r) / (1 - (1 + r) ** -months);
+    const annuity = (sum, n) => (r === 0 ? sum / n : (sum * r) / (1 - (1 + r) ** -n));
+    const fixedPayment = Math.round(annuity(balance, months));
     const fixedPrincipal = Math.round(balance / months);
     const rows = [];
     let totalInterest = 0;
     for (let month = 1; month <= months && balance > 0; month++) {
       const interest = Math.round(balance * r);
-      const regular = type === 'annuity' ? Math.round(fixedPayment) - interest : fixedPrincipal;
+      const left = months - month + 1;
+      // Without extra payments, spread the rounding over the term so that the loan ends exactly on time.
+      const regular = type === 'annuity'
+        ? Math.max(0, (extraMinor ? fixedPayment : Math.round(annuity(balance, left))) - interest)
+        : extraMinor ? fixedPrincipal : Math.round(balance / left);
       // The last payment clears whatever rounding left behind.
       const paid = month === months ? balance : Math.min(balance, regular + extraMinor);
       balance -= paid;
